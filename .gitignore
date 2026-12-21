@@ -1,0 +1,12 @@
+# Installed mod files and binary artifacts
+/dll/
+/mod/
+/tools/
+/unlock_wwise_states_nr.dll
+
+# Local diagnostics and launch-test artifacts
+/unlock_wwise_states_2026-12-20.log
+/no_chance_report.txt
+/with_chance_report.txt
+/nightreign_me3_10x_bundle/
+/nightreign_me3_10x_bundle.zip

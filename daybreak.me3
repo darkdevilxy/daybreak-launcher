@@ -1,0 +1,36 @@
+profileVersion = "v1"
+savefile = "NR0000.db2"
+start_online = true
+disable_arxan = true
+
+[[supports]]
+game = "nightreign"
+
+[[natives]]
+path = 'dll/ServerRedirector/cl_server_redirector.dll'
+load_early = true
+
+[[natives]]
+path = 'dll/custom_drop_fxrs.dll'
+load_early = true
+
+[[natives]]
+path = 'dll/unlock_wwise_states_nr.dll'
+load_early = true
+
+[[packages]]
+path = 'mod'
+
+# Optional
+
+[[natives]]
+path = 'dll/NightreignFPSFOV.dll'
+optional = true
+
+[[natives]]
+path = 'dll/UnlockTheFps.dll'
+optional = true
+
+[[natives]]
+path = 'dll/UltrawideFix.dll'
+optional = true
