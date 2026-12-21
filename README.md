@@ -26,6 +26,16 @@ The launcher checks that these three required DLLs and the `mod/` directory exis
 
 No game, ME3, or mod binaries are included in this repository.
 
+## Install ME3
+
+Install ME3 using the official Linux installer from the [ME3 releases](https://github.com/garyttierney/me3/releases) page. The current release's command is:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSfL https://github.com/garyttierney/me3/releases/download/v0.13.0/installer.sh | sh
+```
+
+Check the releases page for the latest version and use its matching installer URL if the version changes.
+
 ## Install and run
 
 Clone this repository, then run the script with the path to your Daybreak install root (the directory containing `dll/` and `mod/`):
