@@ -90,6 +90,15 @@ Example:
 
 Run `./launch_nightreign.sh -h` for usage and the Steam setup summary.
 
+## SteamOS / Steam Deck
+
+No Steam Deck-specific script changes are required. The launcher invokes ME3 at `~/.local/bin/me3` directly, so adding that directory to the shell `PATH` is not necessary.
+
+1. Switch to **Desktop Mode** and install ME3 in Konsole using the command above. If the installer says ME3 is not on `PATH`, that is informational; this launcher uses its full path. See the [ME3 Steam Deck installation discussion](https://github.com/garyttierney/me3/issues/412).
+2. In Steam, open **Nightreign → Properties → Compatibility** and select a Proton tool for the game (for example, Proton Experimental). ME3 uses the compatibility tool selected for Nightreign.
+3. Add the launcher script to Steam as described below, then return to **Game Mode** and launch that shortcut.
+4. If ME3 reports `unable to find installation of Proton runtime proton_8`, install **Proton 8.0** from Steam's Library **Tools** section. This is a known ME3 runtime lookup issue on some Deck setups; see [ME3 issue #730](https://github.com/garyttierney/me3/issues/730).
+
 ## Add it to Steam
 
 1. In Steam, choose **Games → Add a Non-Steam Game → Browse** and select `launch_nightreign.sh`. If the file picker filters out shell scripts, add any program first and change its **Target** in the shortcut properties.
