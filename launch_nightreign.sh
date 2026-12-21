@@ -49,7 +49,7 @@ while IFS='=' read -r variable _; do
 done < <(env)
 
 prefix=()
-while getopts ":hmg:e:" opt; do
+while getopts ":hmge:" opt; do
   case "$opt" in
     h) usage; exit 0 ;;
     m) export MANGOHUD=1 ;;          # MangoHud Vulkan layer in Proton
