@@ -7,12 +7,22 @@ Usage: launch_nightreign.sh [DAYBREAK_DIR] [-m] [-g] [-e NAME=VALUE]... [-- ME3_
 
 DAYBREAK_DIR is the install root containing dll/ and mod/. Defaults to the
 script's directory; it can also be set with DAYBREAK_DIR in the environment.
+Optional DLLs are added as natives automatically when present in dll/.
 
 Options:
   -m             Enable MangoHud
   -g             Launch through GameMode
   -e NAME=VALUE  Export an additional environment variable (repeatable)
   --             Pass remaining arguments directly to `me3 launch`
+
+Add to Steam (Linux):
+  1. In Steam, choose Games > Add a Non-Steam Game > Browse and select this script.
+     If needed, add any program first, then set its Target to this script.
+  2. Open the shortcut's Properties and set Launch Options to the quoted path
+     of your Daybreak install root (the directory containing dll/ and mod/).
+     Example: "/home/me/Games/Daybreak install" -m -g
+  3. Set Start In to the folder containing this script. Leave Steam's Force
+     compatibility-tool option off for this shortcut; ME3 handles game launch.
 EOF
 }
 
@@ -61,10 +71,15 @@ if [[ ! -x "$ME3_BIN" ]]; then
   exit 2
 fi
 
-# Required natives and package from daybreak.me3 (optional natives omitted).
+# Required natives and package from daybreak.me3; optional natives are added if installed.
 NATIVE_SERVER_REDIRECTOR="$DAYBREAK_DIR/dll/ServerRedirector/cl_server_redirector.dll"
 NATIVE_CUSTOM_DROP_FXRS="$DAYBREAK_DIR/dll/custom_drop_fxrs.dll"
 NATIVE_UNLOCK_WWISE="$DAYBREAK_DIR/dll/unlock_wwise_states_nr.dll"
+OPTIONAL_NATIVES=(
+  "$DAYBREAK_DIR/dll/NightreignFPSFOV.dll"
+  "$DAYBREAK_DIR/dll/UnlockTheFps.dll"
+  "$DAYBREAK_DIR/dll/UltrawideFix.dll"
+)
 PACKAGE_DIR="$DAYBREAK_DIR/mod"
 
 for native in \
@@ -88,6 +103,13 @@ command=(
   --native "$NATIVE_SERVER_REDIRECTOR"
   --native "$NATIVE_CUSTOM_DROP_FXRS"
   --native "$NATIVE_UNLOCK_WWISE"
+)
+for native in "${OPTIONAL_NATIVES[@]}"; do
+  if [[ -f "$native" ]]; then
+    command+=(--native "$native")
+  fi
+done
+command+=(
   --package "$PACKAGE_DIR"
   -g nightreign
   --savefile "NR0000.db2"
